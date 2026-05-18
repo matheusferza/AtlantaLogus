@@ -1,0 +1,26 @@
+# Build output
+/bin/
+/build/
+/out/
+/target/
+*.class
+
+# Local IDE/runtime files
+/.metadata/
+/.vscode/
+*.log
+*.tmp
+*.bak
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local database/backups
+*.dump
+*.backup
+*.sql.gz
+
+# Keep bundled runtime dependencies for this legacy Eclipse project
+!src/lib/*.jar

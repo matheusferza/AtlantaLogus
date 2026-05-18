@@ -1,0 +1,43 @@
+<?xml version = "1.0" encoding = "UTF-8"?>
+<persistence version="2.0"
+	xmlns="http://java.sun.com/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/persistence http://java.sun.com/xml/ns/persistence/persistence_2_0.xsd">
+
+	<persistence-unit name="frutaria_videira_db" transaction-type="RESOURCE_LOCAL">
+		<provider>org.hibernate.ejb.HibernatePersistence</provider>
+
+			<class>br.com.frutarivideira.DAO.EnderecoDAO</class>
+			<class>br.com.frutarivideira.DAO.ProdutoDAO</class>
+			<class>br.com.frutarivideira.DAO.VendaDAO</class>
+			
+			<class>br.com.frutarivideira.model.Status</class>
+			<class>br.com.frutarivideira.model.Cargo</class>
+			<class>br.com.frutarivideira.model.UnidadeMedida</class>
+			<class>br.com.frutarivideira.model.FormaPagamento</class>
+			<class>br.com.frutarivideira.model.DescricaoCaixa</class>
+			<class>br.com.frutarivideira.model.Caixa</class>
+			<class>br.com.frutarivideira.model.Endereco</class>
+			<class>br.com.frutarivideira.model.Produto</class>
+			<class>br.com.frutarivideira.model.ItemVenda</class>
+			<class>br.com.frutarivideira.model.Sexo</class>
+			<class>br.com.frutarivideira.model.Usuario</class>
+			<class>br.com.frutarivideira.model.Funcionario</class>
+			<class>br.com.frutarivideira.model.Venda</class>
+
+		<properties>
+			<property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver" />
+
+			<property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/frutaria_videira_db"></property>
+
+			<property name="javax.persistence.jdbc.user" value="postgres" />
+			<property name="javax.persistence.jdbc.password" value="admin" />
+			<property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect" />
+			<property name="hibernate.connection.shutdown" value="true" />
+			<property name="hibernate.hbm2ddl.auto" value="update" />
+			<property name="hibernate.show_sql" value="false" />
+			<property name="hibernate.format_sql" value="false" />
+		</properties>
+
+	</persistence-unit>
+</persistence>
