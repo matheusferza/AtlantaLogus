@@ -34,6 +34,7 @@ import javax.swing.border.EmptyBorder;
 import br.com.frutarivideira.model.Funcionario;
 import br.com.frutarivideira.util.AppInfo;
 import br.com.frutarivideira.util.UITheme;
+import br.com.frutarivideira.view.TelaSobre;
 import br.com.frutarivideira.view.relatorio.TelaControleEstoque;
 import br.com.frutarivideira.view.relatorio.TelaPesquisarFuncionario;
 import br.com.frutarivideira.view.relatorio.TelaPesquisarProduto;
@@ -89,8 +90,10 @@ public class TelaGerente extends JFrame {
     private JScrollPane spPrincipal;
     private JLabel txtNomeGerente;
     private JMenu menuEstoque;
+    private JMenu menuAjuda;
     private JMenuItem sMenuEntradaEstoque;
     private JMenuItem sbMenuExibirEstoque;
+    private JMenuItem sMenuSobre;
 
     private ClassLoader urlLoader = ClassLoader.getSystemClassLoader();
 
@@ -156,6 +159,8 @@ public class TelaGerente extends JFrame {
         menuEstoque = new JMenu();
         sMenuEntradaEstoque = new JMenuItem();
         sbMenuExibirEstoque = new JMenuItem();
+        menuAjuda = new JMenu();
+        sMenuSobre = new JMenuItem();
 
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
         setTitle(AppInfo.APP_NAME + " - Gerente");
@@ -356,6 +361,14 @@ public class TelaGerente extends JFrame {
         menuBarPrincipal.add(menuEstoque); 
 
         menuBarPrincipal.add(menuExibir); 
+
+        menuAjuda.setText("Ajuda");
+        sMenuSobre.setText("Sobre " + AppInfo.APP_NAME);
+        sMenuSobre.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) { sbMenuSobre(evt); }
+        });
+        menuAjuda.add(sMenuSobre);
+        menuBarPrincipal.add(menuAjuda);
         UITheme.styleMenuBar(menuBarPrincipal);
 
         setJMenuBar(menuBarPrincipal);
@@ -590,6 +603,11 @@ public class TelaGerente extends JFrame {
     private void btnEmitirRelatorio(ActionEvent evt) {
         TelaRelatorioVendas teleRelatorio = new TelaRelatorioVendas(this);
         teleRelatorio.setVisible(true);
+    }
+
+    private void sbMenuSobre(ActionEvent evt) {
+        TelaSobre telaSobre = new TelaSobre(this);
+        telaSobre.setVisible(true);
     }
 
     public Funcionario getRecebeFuncionario() {
